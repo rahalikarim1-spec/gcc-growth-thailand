@@ -17,6 +17,7 @@ Environment (see `.env.example`):
 | `NEXT_PUBLIC_CONTACT_EMAIL` / `_PHONE` / `_WHATSAPP` | Optional overrides of the built-in public contact details (build-time). |
 | `NEXT_PUBLIC_GTM_ID` | Google Tag Manager container (default `GTM-KMR9H88J`; empty string disables GTM). Production builds only. |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for canonicals, hreflang, sitemap, JSON-LD. Defaults to `https://arabicmarket.asia` (or `VERCEL_PROJECT_PRODUCTION_URL` on Vercel). |
+| `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` / `LEAD_HASH_SECRET` / `REPLAY_SECRET` | **Server-only (the last three are secrets).** Durable lead storage, IP hashing and the replay endpoint; see `docs/lead-pipeline.md`. Without Supabase the form falls back to direct Resend/webhook delivery. |
 | `RESEND_API_KEY` | **Secret, server-only.** Enables the Resend email notification for form submissions. |
 | `CONTACT_NOTIFY_TO` / `CONTACT_NOTIFY_FROM` | Recipient(s) (comma-separated, max 5) and sender (`Name <addr>`) of the notification. Required whenever `RESEND_API_KEY` is set; the sender domain must be verified in Resend. |
 | `AUDIT_WEBHOOK_URL` | Optional webhook for leads (Zapier/Make/n8n/CRM), still forwarded when email is configured. With neither email nor webhook configured in production the form shows an error rather than silently dropping leads. |
@@ -55,15 +56,13 @@ Arabic is a first-class locale: `locales = ["en","th","ar"]`, `localeMeta.ar.dir
 
 Public contact details (email `wadhah@arabicmarket.asia`, phone `+66 61 484 4275`, WhatsApp `66614844275`) are defined once in `lib/site.ts` (`contactChannels`, `getContactLinks()`); each can be overridden at build time by `NEXT_PUBLIC_CONTACT_EMAIL` / `NEXT_PUBLIC_CONTACT_PHONE` / `NEXT_PUBLIC_CONTACT_WHATSAPP`. The footer, contact page, form error panel and the `Person` / `ProfessionalService` JSON-LD (`email`, `telephone`) all read from that one place; phone labels live in `footer.phone` per locale. The form posts to `/api/audit`, which forwards to `AUDIT_WEBHOOK_URL`. If that is unset, production returns 503 and the form shows an error with the contact channels, so leads are never silently lost. **Set `AUDIT_WEBHOOK_URL` before launch.**
 
-### Form delivery (`/api/audit`, `lib/notify.ts`)
+### Form delivery and lead storage (`/api/audit`, `lib/leads.ts`, `lib/notify.ts`)
 
-- **Email (Resend, plain HTTPS, no SDK):** every valid submission produces one notification with all form fields, the language, and the time in UTC and Asia/Bangkok. Subject is fixed; Reply-To is set only when the visitor's contact is a valid email; visitor text only ever appears in the body (HTML-escaped; control and bidi characters stripped).
-- **Success rules:** if `RESEND_API_KEY` is set, the visitor sees success only when Resend returns 2xx; the webhook is still attempted. If email is not configured, behaviour is unchanged: success iff the webhook accepts. If email is accepted but the webhook failed, the visitor sees success and a warning is logged (the email is the record). If the email fails the visitor sees the error panel (form data is kept).
-- **Retries and duplicates:** the form sends one `submissionId` per page view. The server remembers which channel accepted it (24 h, in memory) and a retry only re-sends channels that have not yet accepted; Resend also gets an `Idempotency-Key`. There are no automatic server-side retries.
-- **Abuse protection:** honeypot field, 32 KB body cap, server-side validation and field clipping, and 5 accepted submissions per IP per 10 minutes (in memory; skipped if the proxy sends no client address).
-- **Logging:** outcome codes and the random submission id only. Never the API key, webhook URL, or visitor data.
-- **Known limits / next steps:** the idempotency ledger and rate limiter live in process memory (reset on restart; single instance). For durable lead storage add a small store (e.g. Postgres/SQLite/KV or a Google Sheet via the webhook) and write the lead *before* sending, so a failed email can be replayed.
-- **Tests:** `node --test "tests/*.test.mjs"` (Node 22+, no network; Resend and the webhook are mocked).
+Contact form → API → **Supabase** (lead saved first, unique `submission_id`) → **Resend** email (+ optional webhook), with per-channel status, a retry schedule and a protected replay endpoint. Full design, environment variables and one-time setup: **`docs/lead-pipeline.md`**; the SQL is in `supabase/migrations/`. Without Supabase the older direct path (Resend/webhook with in-memory idempotency) still works. Tests: `node --test "tests/*.test.mjs"` (Node 22+, no network; Supabase, Resend and the webhook are mocked).
+
+### Consent and tracking
+
+`ConsentBanner` (EN/TH/AR, RTL-aware, native `<dialog>`) implements Accept all / Reject all / Manage preferences with Google Consent Mode v2: every non-essential signal is denied for everyone until a choice is stored (`localStorage`, 6-month expiry), the choice is re-applied before GTM loads, and it can be changed or withdrawn from the footer "Cookie settings" button. The dataLayer contract (`lib/datalayer.ts`) and the exact GTM/GA4/Clarity setup are in **`docs/gtm-configuration.md`**.
 
 ### Structure notes
 
