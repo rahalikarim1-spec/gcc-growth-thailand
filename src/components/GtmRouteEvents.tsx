@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { pushEvent } from "@/lib/datalayer";
 
 // Module-level on purpose: switching language changes the [lang] layout segment, which remounts this component but keeps
 // the page (and the GTM container) alive. Per-instance state would swallow that navigation.
@@ -22,13 +23,7 @@ export function GtmRouteEvents() {
     let raf2 = 0;
     const raf1 = requestAnimationFrame(() => {
       raf2 = requestAnimationFrame(() => {
-        (window.dataLayer ??= []).push({
-          event: "virtual_page_view",
-          page_path: window.location.pathname,
-          page_location: window.location.href,
-          page_title: document.title,
-          page_language: document.documentElement.lang,
-        });
+        pushEvent("virtual_page_view", { page_path: window.location.pathname, page_location: window.location.href, page_title: document.title });
       });
     });
     return () => { cancelAnimationFrame(raf1); cancelAnimationFrame(raf2); };

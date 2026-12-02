@@ -4,11 +4,13 @@ import { useId, useRef, useState } from "react";
 import { CheckCircle2, AlertCircle } from "lucide-react";
 import { validateAudit, type AuditPayload } from "@/lib/audit";
 import type { Dictionary } from "@/content/types";
+import { pushEvent } from "@/lib/datalayer";
 import { ContactText } from "./ContactText";
 
 type Status = "idle" | "sending" | "success" | "error";
 type Errors = Partial<Record<keyof AuditPayload, true>>;
 
+const FORM_ID = "audit_request";
 const field = "mt-1.5 w-full rounded-lg border border-ink-600/30 bg-white px-3.5 py-3 text-base text-ink-900 placeholder:text-slate-400 focus:border-signal focus:outline-none focus:ring-2 focus:ring-signal/30 aria-[invalid=true]:border-red-600";
 
 export interface FallbackChannel { label: string; href: string; external: boolean; display?: string }
@@ -20,6 +22,7 @@ export function AuditForm({ locale, f, channels }: { locale: string; f: Dictiona
   const statusRef = useRef<HTMLDivElement>(null);
   // One id per form instance: a retry after an error reuses it, so the server can avoid double delivery.
   const submissionId = useRef<string | null>(null);
+  const started = useRef(false);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -30,6 +33,7 @@ export function AuditForm({ locale, f, channels }: { locale: string; f: Dictiona
     const found = validateAudit(payload);
     setErrors(found);
     if (Object.keys(found).length) {
+      pushEvent("form_error", { form_id: FORM_ID, error_type: "validation", error_fields: Object.keys(found).join(",") });
       const first = (["name", "company", "businessType", "contact"] as const).find((k) => found[k]);
       requestAnimationFrame(() => (form.elements.namedItem(first ?? "name") as HTMLElement | null)?.focus());
       return;
@@ -38,9 +42,18 @@ export function AuditForm({ locale, f, channels }: { locale: string; f: Dictiona
     submissionId.current ??= typeof crypto.randomUUID === "function" ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
     try {
       const res = await fetch("/api/audit/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...payload, submissionId: submissionId.current }) });
-      setStatus(res.ok ? "success" : "error");
+      if (res.ok) {
+        setStatus("success");
+        // generate_lead only once the server confirms the lead is persisted (`stored`); it carries no personal data.
+        const body = (await res.json().catch(() => null)) as { stored?: boolean } | null;
+        if (body?.stored === true) pushEvent("generate_lead", { form_id: FORM_ID, lead_source: "contact_form" });
+      } else {
+        setStatus("error");
+        pushEvent("form_error", { form_id: FORM_ID, error_type: res.status === 429 ? "rate_limit" : res.status >= 500 ? "server" : "request" });
+      }
     } catch {
       setStatus("error");
+      pushEvent("form_error", { form_id: FORM_ID, error_type: "network" });
     }
     requestAnimationFrame(() => statusRef.current?.focus());
   }
@@ -61,7 +74,7 @@ export function AuditForm({ locale, f, channels }: { locale: string; f: Dictiona
     errors[n] ? <p id={id(`${n}-err`)} className="mt-1 text-sm text-red-700">{msg}</p> : null;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="card grid gap-5 p-6 sm:p-8">
+    <form onSubmit={onSubmit} onFocusCapture={() => { if (!started.current) { started.current = true; pushEvent("form_start", { form_id: FORM_ID }); } }} noValidate className="card grid gap-5 p-6 sm:p-8">
       {status === "error" && (
         <div ref={statusRef} tabIndex={-1} role="alert" className="flex gap-3 rounded-lg border border-red-300 bg-red-50 p-4 text-red-900">
           <AlertCircle aria-hidden className="mt-0.5 size-5 shrink-0" />
