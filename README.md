@@ -76,8 +76,8 @@ English is the default locale and has **no prefix** (`/`, `/services/`, `/indust
 
 GTM is the only tracking code in the repo; GA4, Microsoft Clarity and any ads tags are configured inside the container, not in code. `lib/tracking.ts` holds the container ID and the Consent Mode defaults; `GoogleTagManager.tsx` renders the inline loader as the first author-controlled element of `<head>` plus the `<noscript>` iframe as the first child of `<body>` (both from `[lang]/layout.tsx`); `GtmRouteEvents.tsx` pushes a `virtual_page_view` dataLayer event on every client-side navigation, including language switches (the first page view is the container's own).
 
-- **Consent Mode v2** defaults are pushed before the container loads: advertising signals (`ad_storage`, `ad_user_data`, `ad_personalization`) denied everywhere; `analytics_storage` denied in the EEA, UK and Switzerland and granted elsewhere. There is no consent banner yet: a future one must call `gtag("consent", "update", {...})` (or use a GTM consent template). Change the defaults in `lib/tracking.ts` only.
-- **GTM setup** (inside the container): fire the Google tag on *Initialization/All Pages*, and add a *Custom Event* trigger `virtual_page_view` for SPA page views (variables available: `page_path`, `page_location`, `page_title`, `page_language`). Do not also enable GTM's *History Change* trigger for the same tag, or navigations are counted twice.
+- **Consent Mode v2** defaults are pushed before the container loads: **every non-essential signal is denied for every visitor** until a choice is stored (see "Consent and tracking" above); the stored choice is re-applied before the container initialises.
+- **GTM setup** (inside the container): follow `docs/gtm-configuration.md` (variables, GA4 tags, page-view de-duplication, Clarity).
 
 ## SEO implementation
 
