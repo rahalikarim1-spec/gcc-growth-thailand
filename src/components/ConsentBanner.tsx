@@ -54,6 +54,8 @@ export function ConsentBanner({ t }: { t: Strings }) {
 
   // Accept and Reject share one style and size on purpose: refusing must be exactly as easy as accepting.
   const choiceBtn = "btn btn-primary-dark";
+  // Nothing is rendered on the server (or while hydrating): no consent markup in the page HTML, no flash for returning visitors.
+  if (status === "unknown") return null;
   return (
     <>
       <div role="status" aria-live="polite" className="sr-only">{announce}</div>
