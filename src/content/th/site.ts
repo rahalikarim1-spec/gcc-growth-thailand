@@ -2,7 +2,7 @@ import type { Dictionary } from "../types";
 
 export const site: Pick<
   Dictionary,
-  "locale" | "brand" | "nav" | "ui" | "markets" | "footer" | "cta" | "servicesHub" | "industriesHub" | "contact" | "form" | "insights" | "notFound"
+  "locale" | "brand" | "nav" | "ui" | "markets" | "footer" | "cta" | "servicesHub" | "industriesHub" | "contact" | "form" | "insights" | "consent" | "notFound"
 > = {
   locale: "th",
   brand: {
@@ -202,6 +202,25 @@ export const site: Pick<
       "เผยแพร่วิธีการศึกษาควบคู่กับแผนภูมิ",
     ],
     cta: "ขอรับการตรวจประเมินตลาด",
+  },
+  consent: {
+    title: "ตัวเลือกความเป็นส่วนตัวของคุณ",
+    body: "เว็บไซต์นี้ใช้คุกกี้และเทคโนโลยีใกล้เคียงเพื่อทำความเข้าใจการใช้งานและปรับปรุงเว็บไซต์ คุกกี้ที่ไม่จำเป็นจะปิดอยู่จนกว่าคุณจะอนุญาต และคุณเปลี่ยนใจได้ทุกเมื่อ",
+    accept: "ยอมรับทั้งหมด",
+    reject: "ปฏิเสธทั้งหมด",
+    manage: "จัดการค่ากำหนด",
+    save: "บันทึกค่ากำหนด",
+    close: "ปิด",
+    settings: "ตั้งค่าคุกกี้",
+    preferencesTitle: "ค่ากำหนดคุกกี้",
+    preferencesIntro: "เลือกว่าจะอนุญาตเทคโนโลยีเสริมใดบ้าง ส่วนที่จำเป็นต่อการทำงานจะเปิดอยู่เสมอ เพราะเว็บไซต์และการจดจำตัวเลือกของคุณต้องใช้",
+    necessary: { title: "จำเป็นต่อการทำงาน", body: "จดจำตัวเลือกคุกกี้ของคุณและช่วยให้เว็บไซต์ปลอดภัย" },
+    analytics: { title: "การวิเคราะห์", body: "วัดจำนวนผู้เข้าชมและการใช้งานแต่ละหน้า ด้วย Google Analytics และ Microsoft Clarity (รวมถึงการบันทึกเซสชันและ Heatmap) เพื่อนำไปปรับปรุงเว็บไซต์" },
+    marketing: { title: "การตลาด", body: "อนุญาตสัญญาณสำหรับการโฆษณาและการวัดผลแคมเปญ ปัจจุบันเว็บไซต์นี้ไม่ได้ใช้โฆษณา ตัวเลือกนี้เป็นเพียงการเตรียมพร้อมไว้" },
+    alwaysOn: "เปิดเสมอ",
+    on: "เปิด",
+    off: "ปิด",
+    saved: "บันทึกค่ากำหนดของคุณแล้ว",
   },
   notFound: {
     title: "ไม่พบหน้าที่ต้องการ",

@@ -3,10 +3,6 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-declare global {
-  interface Window { dataLayer?: Record<string, unknown>[] }
-}
-
 // Module-level on purpose: switching language changes the [lang] layout segment, which remounts this component but keeps
 // the page (and the GTM container) alive. Per-instance state would swallow that navigation.
 let lastPath: string | null = null;

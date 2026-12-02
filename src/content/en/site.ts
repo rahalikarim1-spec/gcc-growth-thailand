@@ -2,7 +2,7 @@ import type { Dictionary } from "../types";
 
 export const site: Pick<
   Dictionary,
-  "locale" | "brand" | "nav" | "ui" | "markets" | "footer" | "cta" | "servicesHub" | "industriesHub" | "contact" | "form" | "insights" | "notFound"
+  "locale" | "brand" | "nav" | "ui" | "markets" | "footer" | "cta" | "servicesHub" | "industriesHub" | "contact" | "form" | "insights" | "consent" | "notFound"
 > = {
   locale: "en",
   brand: {
@@ -203,6 +203,25 @@ export const site: Pick<
       "Methodology is published alongside the charts.",
     ],
     cta: "Request a Market Audit",
+  },
+  consent: {
+    title: "Your privacy choices",
+    body: "We use cookies and similar technologies to understand how this site is used and to improve it. Non-essential ones stay off unless you allow them. You can change your choice at any time.",
+    accept: "Accept all",
+    reject: "Reject all",
+    manage: "Manage preferences",
+    save: "Save preferences",
+    close: "Close",
+    settings: "Cookie settings",
+    preferencesTitle: "Cookie preferences",
+    preferencesIntro: "Choose which optional technologies you allow. Strictly necessary storage is always on because the site and your choice depend on it.",
+    necessary: { title: "Strictly necessary", body: "Remembers your cookie choice and keeps the site secure." },
+    analytics: { title: "Analytics", body: "Measures visits and how pages are used, with Google Analytics and Microsoft Clarity (including session replays and heatmaps), so the site can be improved." },
+    marketing: { title: "Marketing", body: "Allows advertising and campaign-measurement signals. We do not run advertising on this site today; this switch only prepares for it." },
+    alwaysOn: "Always on",
+    on: "On",
+    off: "Off",
+    saved: "Your preferences have been saved.",
   },
   notFound: {
     title: "Page not found",

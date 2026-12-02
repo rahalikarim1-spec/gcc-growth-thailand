@@ -159,6 +159,16 @@ export interface Dictionary {
     status: string; areasTitle: string; areas: { title: string; body: string }[];
     pendingLabel: string; principlesTitle: string; principles: string[]; cta: string;
   };
+  consent: {
+    title: string; body: string; accept: string; reject: string; manage: string; save: string; close: string;
+    /** Footer link that reopens the preferences. */
+    settings: string;
+    preferencesTitle: string; preferencesIntro: string;
+    necessary: { title: string; body: string };
+    analytics: { title: string; body: string };
+    marketing: { title: string; body: string };
+    alwaysOn: string; on: string; off: string; saved: string;
+  };
   notFound: { title: string; body: string; back: string };
 }
 

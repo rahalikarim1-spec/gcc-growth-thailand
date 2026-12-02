@@ -2,7 +2,7 @@ import type { Dictionary } from "../types";
 
 export const site: Pick<
   Dictionary,
-  "locale" | "brand" | "nav" | "ui" | "markets" | "footer" | "cta" | "servicesHub" | "industriesHub" | "contact" | "form" | "insights" | "notFound"
+  "locale" | "brand" | "nav" | "ui" | "markets" | "footer" | "cta" | "servicesHub" | "industriesHub" | "contact" | "form" | "insights" | "consent" | "notFound"
 > = {
   locale: "ar",
   brand: {
@@ -203,6 +203,25 @@ export const site: Pick<
       "تُنشر المنهجية إلى جانب الرسوم البيانية.",
     ],
     cta: "اطلب تحليل فرص السوق",
+  },
+  consent: {
+    title: "خياراتك في الخصوصية",
+    body: "نستخدم ملفات تعريف الارتباط وتقنيات مشابهة لفهم طريقة استخدام الموقع وتحسينه. تبقى الملفات غير الضرورية معطّلة ما لم توافق عليها، ويمكنك تغيير اختيارك في أي وقت.",
+    accept: "قبول الكل",
+    reject: "رفض الكل",
+    manage: "إدارة التفضيلات",
+    save: "حفظ التفضيلات",
+    close: "إغلاق",
+    settings: "إعدادات ملفات تعريف الارتباط",
+    preferencesTitle: "تفضيلات ملفات تعريف الارتباط",
+    preferencesIntro: "اختر التقنيات الاختيارية التي تسمح بها. التخزين الضروري يعمل دائمًا لأن الموقع وحفظ اختيارك يعتمدان عليه.",
+    necessary: { title: "ضرورية للتشغيل", body: "تحفظ اختيارك بشأن ملفات تعريف الارتباط وتحافظ على أمان الموقع." },
+    analytics: { title: "التحليلات", body: "تقيس الزيارات وطريقة استخدام الصفحات عبر Google Analytics وMicrosoft Clarity (بما في ذلك تسجيلات الجلسات والخرائط الحرارية) بهدف تحسين الموقع." },
+    marketing: { title: "التسويق", body: "تتيح إشارات الإعلانات وقياس الحملات. لا نشغّل إعلانات على هذا الموقع حاليًا، وهذا الخيار للاستعداد لذلك فقط." },
+    alwaysOn: "مفعّلة دائمًا",
+    on: "مفعّل",
+    off: "معطّل",
+    saved: "تم حفظ تفضيلاتك.",
   },
   notFound: {
     title: "الصفحة غير موجودة",

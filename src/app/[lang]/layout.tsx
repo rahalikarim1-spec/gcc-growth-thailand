@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/GoogleTagManager";
 import { GtmRouteEvents } from "@/components/GtmRouteEvents";
+import { ConsentBanner } from "@/components/ConsentBanner";
 import { GTM_ID } from "@/lib/tracking";
 import "../globals.css";
 
@@ -51,6 +52,7 @@ export default async function LangLayout({ children, params }: { children: React
         <main id="main">{children}</main>
         <Footer locale={lang} dict={dict} />
         {GTM_ID && <GtmRouteEvents />}
+        <ConsentBanner t={dict.consent} />
       </body>
     </html>
   );

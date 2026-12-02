@@ -3,6 +3,7 @@ import { localePath, locales, localeMeta, type Locale } from "@/lib/i18n";
 import { INDUSTRY_SLUGS, MARKETS } from "@/lib/routes";
 import { HotBadge } from "./HotBadge";
 import { ContactText } from "./ContactText";
+import { ConsentSettingsButton } from "./ConsentSettingsButton";
 import { getContactLinks } from "@/lib/site";
 import type { Dictionary } from "@/content/types";
 
@@ -73,7 +74,10 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       </div>
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-2 py-6 text-xs text-slate-400 sm:flex-row sm:justify-between">
-          <p>© {new Date().getFullYear()} {dict.brand.name}. {dict.footer.rights}</p>
+          <div className="flex flex-col gap-2 sm:items-start">
+            <p>© {new Date().getFullYear()} {dict.brand.name}. {dict.footer.rights}</p>
+            <ConsentSettingsButton label={dict.consent.settings} />
+          </div>
           <p className="max-w-xl">{dict.footer.disclaimer}</p>
         </div>
       </div>
