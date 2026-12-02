@@ -14,6 +14,8 @@ const clip = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slic
 // First line of defence, per process (cheap, no network). With Supabase configured, a database-backed limit
 // (processLead) also applies and survives restarts.
 const limiter = createRateLimiter(RATE);
+// A visitor retrying the same submission (after an error) must not use up their allowance.
+const seenSubmissions = new Set<string>();
 
 // null when the proxy supplies no client address: then visitors cannot be told apart, so per-IP limits are skipped
 // (a shared "unknown" bucket would throttle every visitor together).
@@ -54,7 +56,8 @@ export async function POST(req: Request) {
   const submissionId = /^[A-Za-z0-9-]{8,64}$/.test(sid) ? sid : randomUUID();
 
   const ip = clientIp(req);
-  const limit = ip ? limiter.check(ip) : { allowed: true, retryAfterSec: 0 };
+  const limit = ip && !seenSubmissions.has(submissionId) ? limiter.check(ip) : { allowed: true, retryAfterSec: 0 };
+  if (limit.allowed) { seenSubmissions.add(submissionId); if (seenSubmissions.size > 5000) seenSubmissions.delete(seenSubmissions.values().next().value as string); }
   if (!limit.allowed) return NextResponse.json({ ok: false }, { status: 429, headers: { "Retry-After": String(limit.retryAfterSec) } });
 
   const rt = getLeadRuntime();
