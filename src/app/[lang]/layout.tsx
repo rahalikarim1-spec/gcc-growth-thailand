@@ -6,6 +6,9 @@ import { isLocale, localeMeta, locales } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/GoogleTagManager";
+import { GtmRouteEvents } from "@/components/GtmRouteEvents";
+import { GTM_ID } from "@/lib/tracking";
 import "../globals.css";
 
 const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-plex" });
@@ -36,13 +39,18 @@ export default async function LangLayout({ children, params }: { children: React
 
   return (
     <html lang={localeMeta[lang].htmlLang} dir={localeMeta[lang].dir} className={`${plex.variable} ${plexThai.variable} ${plexArabic.variable}`}>
+      <head>
+        <GoogleTagManager lang={lang} />
+      </head>
       <body>
+        <GoogleTagManagerNoScript />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-ink-900">
           {dict.nav.skip}
         </a>
         <Header locale={lang} dict={dict} />
         <main id="main">{children}</main>
         <Footer locale={lang} dict={dict} />
+        {GTM_ID && <GtmRouteEvents />}
       </body>
     </html>
   );
