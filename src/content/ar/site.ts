@@ -69,6 +69,7 @@ export const site: Pick<
     website: "Wadhah.digital",
     linkedin: "LinkedIn",
     email: "البريد الإلكتروني",
+    phone: "الهاتف",
     whatsapp: "WhatsApp",
     rights: "جميع الحقوق محفوظة.",
     disclaimer:

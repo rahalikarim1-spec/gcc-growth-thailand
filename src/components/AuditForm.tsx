@@ -4,19 +4,22 @@ import { useId, useRef, useState } from "react";
 import { CheckCircle2, AlertCircle } from "lucide-react";
 import { validateAudit, type AuditPayload } from "@/lib/audit";
 import type { Dictionary } from "@/content/types";
+import { ContactText } from "./ContactText";
 
 type Status = "idle" | "sending" | "success" | "error";
 type Errors = Partial<Record<keyof AuditPayload, true>>;
 
 const field = "mt-1.5 w-full rounded-lg border border-ink-600/30 bg-white px-3.5 py-3 text-base text-ink-900 placeholder:text-slate-400 focus:border-signal focus:outline-none focus:ring-2 focus:ring-signal/30 aria-[invalid=true]:border-red-600";
 
-export interface FallbackChannel { label: string; href: string; external: boolean }
+export interface FallbackChannel { label: string; href: string; external: boolean; display?: string }
 
 export function AuditForm({ locale, f, channels }: { locale: string; f: Dictionary["form"]; channels: FallbackChannel[] }) {
   const uid = useId();
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const statusRef = useRef<HTMLDivElement>(null);
+  // One id per form instance: a retry after an error reuses it, so the server can avoid double delivery.
+  const submissionId = useRef<string | null>(null);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -32,8 +35,9 @@ export function AuditForm({ locale, f, channels }: { locale: string; f: Dictiona
       return;
     }
     setStatus("sending");
+    submissionId.current ??= typeof crypto.randomUUID === "function" ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
     try {
-      const res = await fetch("/api/audit/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+      const res = await fetch("/api/audit/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...payload, submissionId: submissionId.current }) });
       setStatus(res.ok ? "success" : "error");
     } catch {
       setStatus("error");
@@ -63,15 +67,14 @@ export function AuditForm({ locale, f, channels }: { locale: string; f: Dictiona
           <AlertCircle aria-hidden className="mt-0.5 size-5 shrink-0" />
           <div>
             <p className="font-semibold">{f.errorTitle}</p>
-            <p className="text-sm">
-              {f.errorBody}{" "}
-              {channels.map((c, i) => (
-                <span key={c.href}>
-                  {i > 0 && " · "}
-                  <a className="underline" href={c.href} {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{c.label}</a>
-                </span>
+            <p className="text-sm">{f.errorBody}</p>
+            <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              {channels.map((c) => (
+                <li key={c.href}>
+                  <a className="underline" href={c.href} {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}><ContactText label={c.label} display={c.display} /></a>
+                </li>
               ))}
-            </p>
+            </ul>
           </div>
         </div>
       )}

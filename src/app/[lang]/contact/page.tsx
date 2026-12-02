@@ -7,6 +7,7 @@ import { breadcrumbSchema } from "@/components/Breadcrumbs";
 import { PageHero } from "@/components/PageHero";
 import { AuditForm } from "@/components/AuditForm";
 import { JsonLd } from "@/components/JsonLd";
+import { ContactText } from "@/components/ContactText";
 
 type Props = { params: Promise<{ lang: Locale }> };
 
@@ -20,7 +21,7 @@ export default async function ContactPage({ params }: Props) {
   const { lang } = await params;
   const dict = getDictionary(lang);
   const c = dict.contact;
-  const channels = getContactLinks().map((l) => ({ label: dict.footer[l.key], href: l.href, external: l.external }));
+  const channels = getContactLinks().map((l) => ({ label: dict.footer[l.key], href: l.href, external: l.external, display: l.display }));
   const crumbs = [
     { name: dict.ui.home, href: localePath(lang) },
     { name: dict.nav.contact, href: localePath(lang, "/contact") },
@@ -51,7 +52,7 @@ export default async function ContactPage({ params }: Props) {
                 {channels.map((ch) => (
                   <li key={ch.href}>
                     <a href={ch.href} className="btn btn-outline" {...(ch.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                      {ch.label}{ch.external && <span className="sr-only"> {dict.ui.opensNewTab}</span>}
+                      <ContactText label={ch.label} display={ch.display} />{ch.external && <span className="sr-only"> {dict.ui.opensNewTab}</span>}
                     </a>
                   </li>
                 ))}

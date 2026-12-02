@@ -2,6 +2,7 @@ import Link from "next/link";
 import { localePath, locales, localeMeta, type Locale } from "@/lib/i18n";
 import { INDUSTRY_SLUGS, MARKETS } from "@/lib/routes";
 import { HotBadge } from "./HotBadge";
+import { ContactText } from "./ContactText";
 import { getContactLinks } from "@/lib/site";
 import type { Dictionary } from "@/content/types";
 
@@ -53,7 +54,7 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
             {getContactLinks().map((c) => (
               <li key={c.key}>
                 <a className={link} href={c.href} {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                  {dict.footer[c.key]}{c.external && <span className="sr-only"> {dict.ui.opensNewTab}</span>}
+                  <ContactText label={dict.footer[c.key]} display={c.display} />{c.external && <span className="sr-only"> {dict.ui.opensNewTab}</span>}
                 </a>
               </li>
             ))}

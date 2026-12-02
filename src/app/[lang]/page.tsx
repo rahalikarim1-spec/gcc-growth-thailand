@@ -4,7 +4,7 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { getDictionary } from "@/content";
 import { localePath, type Locale } from "@/lib/i18n";
 import { SERVICE_SLUGS } from "@/lib/routes";
-import { absoluteUrl, person } from "@/lib/site";
+import { absoluteUrl, contactChannels, person } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 import { Hero } from "@/components/Hero";
 import { RichText } from "@/components/RichText";
@@ -40,6 +40,8 @@ export default async function HomePage({ params }: Props) {
     jobTitle: "GCC Market Entry & Growth Consultant",
     description: dict.brand.statement,
     url: person.mainSite,
+    email: contactChannels.email,
+    telephone: contactChannels.phone,
     sameAs: [person.mainSite, person.linkedin],
     knowsAbout: ["GCC market entry", "Customer acquisition", "Arabic market localization", "Market research", "Google Ads", "SEO", "Arabic SEO", "International SEO", "Conversion rate optimization", "Google Analytics 4", "Google Tag Manager", "Conversion tracking"],
   };
@@ -50,6 +52,8 @@ export default async function HomePage({ params }: Props) {
     name: "Wadhah Belhassen — GCC Market Entry & Growth Consultant",
     url: absoluteUrl(localePath(lang)),
     description: h.metaDescription,
+    email: contactChannels.email,
+    telephone: contactChannels.phone,
     founder: { "@id": absoluteUrl("/#person") },
     areaServed: markets.map((name) => ({ "@type": "Country", name })),
     serviceType: ["GCC market entry strategy", "Market intelligence", "Arabic localization", "Google Ads", "Arabic SEO", "Conversion rate optimization", "Analytics and conversion tracking"],

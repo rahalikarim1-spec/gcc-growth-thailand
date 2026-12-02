@@ -69,6 +69,7 @@ export const site: Pick<
     website: "Wadhah.digital",
     linkedin: "LinkedIn",
     email: "อีเมล",
+    phone: "โทรศัพท์",
     whatsapp: "WhatsApp",
     rights: "สงวนลิขสิทธิ์",
     disclaimer:
@@ -130,7 +131,7 @@ export const site: Pick<
       "เอเจนซี นักพัฒนา หรือทีมภายในของคุณร่วมวงคุยได้ทุกเมื่อ",
     ],
     altTitle: "อยากคุยก่อน?",
-    altBody: "ทักผมทาง LinkedIn ได้เช่นกัน",
+    altBody: "ติดต่อผมโดยตรงได้ทุกช่องทางด้านล่างนี้เช่นกัน",
   },
   form: {
     name: "ชื่อของคุณ",
@@ -148,7 +149,7 @@ export const site: Pick<
     successTitle: "ขอบคุณครับ ได้รับข้อมูลของคุณแล้ว",
     successBody: "ผมจะดูรายละเอียดและตอบกลับด้วยตัวเอง ผ่านช่องทางที่คุณให้ไว้",
     errorTitle: "ส่งข้อมูลไม่สำเร็จ",
-    errorBody: "กรุณาลองอีกครั้งในอีกสักครู่ หรือติดต่อผมโดยตรงทาง LinkedIn",
+    errorBody: "กรุณาลองอีกครั้งในอีกสักครู่ หรือติดต่อผมโดยตรงได้ที่:",
     required: "กรุณากรอกข้อมูลในช่องนี้",
     invalidContact: "กรุณากรอกอีเมลหรือเบอร์ WhatsApp ให้ถูกต้อง",
     businessTypes: [

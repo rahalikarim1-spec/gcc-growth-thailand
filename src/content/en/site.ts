@@ -68,6 +68,7 @@ export const site: Pick<
     website: "Wadhah.digital",
     linkedin: "LinkedIn",
     email: "Email",
+    phone: "Phone",
     whatsapp: "WhatsApp",
     rights: "All rights reserved.",
     disclaimer:
@@ -131,7 +132,7 @@ export const site: Pick<
       "Your existing agency, developers or in-house team are welcome to join the conversation.",
     ],
     altTitle: "Prefer to talk first?",
-    altBody: "You can also reach out on LinkedIn.",
+    altBody: "You can also reach me directly through any of these channels.",
   },
   form: {
     name: "Your name",
@@ -149,7 +150,7 @@ export const site: Pick<
     successTitle: "Thank you — your request is in.",
     successBody: "I'll review your details and reply personally using the contact you provided.",
     errorTitle: "Your request could not be sent.",
-    errorBody: "Please try again in a moment, or contact me directly on LinkedIn.",
+    errorBody: "Please try again in a moment, or contact me directly:",
     required: "This field is required.",
     invalidContact: "Enter a valid email address or WhatsApp number.",
     businessTypes: [

@@ -88,7 +88,7 @@ export interface Dictionary {
   markets: Record<MarketSlug, string>;
   footer: {
     navTitle: string; marketsTitle: string; externalTitle: string; languagesTitle: string;
-    website: string; linkedin: string; email: string; whatsapp: string; rights: string; disclaimer: string; contact: string; industriesTitle: string;
+    website: string; linkedin: string; email: string; phone: string; whatsapp: string; rights: string; disclaimer: string; contact: string; industriesTitle: string;
   };
   cta: { primary: string; secondary: string; audit: string };
   home: {

@@ -4,7 +4,7 @@ import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import { getDictionary } from "@/content";
 import { localePath, type Locale } from "@/lib/i18n";
 import { SERVICE_SLUGS } from "@/lib/routes";
-import { absoluteUrl, person } from "@/lib/site";
+import { absoluteUrl, contactChannels, person } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 import { Breadcrumbs, breadcrumbSchema } from "@/components/Breadcrumbs";
 import { HotBadge } from "@/components/HotBadge";
@@ -49,6 +49,8 @@ export default async function AboutPage({ params }: Props) {
       name: person.name,
       jobTitle: "GCC Market Entry & Growth Consultant",
       url: person.mainSite,
+      email: contactChannels.email,
+      telephone: contactChannels.phone,
       sameAs: [person.mainSite, person.linkedin],
       knowsAbout: [
         "GCC market entry", "Customer acquisition", "Arabic market localization", "Market research", "Google Ads", "Performance Max",
